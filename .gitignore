@@ -1,0 +1,12 @@
+@'
+.env
+__pycache__/
+*.pyc
+questions.json
+answers.json
+payload.json
+show_questions.py
+test_nofiles.py
+make_payload.py
+submit_now.py
+'@ | Set-Content .gitignore

@@ -1,15 +1,21 @@
----
-title: Template Final Assignment
-emoji: 🕵🏻‍♂️
-colorFrom: indigo
-colorTo: indigo
-sdk: gradio
-sdk_version: 5.25.2
-app_file: app.py
-pinned: false
-hf_oauth: true
-# optional, default duration is 8 hours/480 minutes. Max duration is 30 days/43200 minutes.
-hf_oauth_expiration_minutes: 480
----
+@'
+# GAIA Level 1 AI Agent (Hugging Face Agents Course)
 
-Check out the configuration reference at https://huggingface.co/docs/hub/spaces-config-reference
+Built with `smolagents` (`CodeAgent`) and `gemini-3.5-flash-lite`, scoring **45.0% (9/20)** on the Hugging Face Unit 4 GAIA Level 1 benchmark **without** audio, image, or video tools.
+
+## Architecture
+3-step web research pipeline to minimize token bloat and avoid rate limits:
+1. **`web_search` (Tavily):** Returns top 3 concise results (replacing `ddgs`, which frequently threw `DDGSException` on automated queries).
+2. **`pick_best_link` (Gemini):** Dedicated lightweight LLM call to select the single best URL before scraping.
+3. **`open_page` (Playwright):** Extracts visible text capped at a configurable limit to prevent prompt explosion.
+
+## Results
+| Run | Setup | Score |
+|---|---|---|
+| Baseline | Raw `gemini-3.5-flash-lite` (no tools) | 3/20 (15%) |
+| Final | `smolagents` + Tavily + `pick_best_link` + Playwright | **9/20 (45%)** |
+
+## Setup
+```bash
+pip install smolagents tavily-python playwright google-genai
+playwright install chromium
