@@ -1,4 +1,4 @@
-@'
+
 # GAIA Level 1 AI Agent (Hugging Face Agents Course)
 
 Built with `smolagents` (`CodeAgent`) and `gemini-3.5-flash-lite`, scoring **45.0% (9/20)** on the Hugging Face Unit 4 GAIA Level 1 benchmark **without** audio, image, or video tools.
@@ -19,3 +19,8 @@ Built with `smolagents` (`CodeAgent`) and `gemini-3.5-flash-lite`, scoring **45.
 ```bash
 pip install smolagents tavily-python playwright google-genai
 playwright install chromium
+
+
+
+## Certificate
+![Hugging Face Agents Course Certificate](./certificate.png)
